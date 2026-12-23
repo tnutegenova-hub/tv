@@ -174,6 +174,7 @@ h1{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.08}
 #stage .wish{animation:it .6s 1.6s cubic-bezier(.2,.8,.3,1) both}
 #stage .bday .win{animation:cin .7s .9s cubic-bezier(.2,1.2,.4,1) both}
 .bday .ph{transform-origin:50% 100%}
+.bday .dots{top:auto;bottom:-42px;right:6px}.bday .dots b{background:rgba(255,255,255,.5)}.bday .dots b.on{background:#fff}
 #stage .bday .leaf:not(.wait):not(.gone) .ph{animation:jump .9s .5s both,dance 2.4s 1.6s ease-in-out infinite}
 #stage .bday .leaf:first-child:not(.gone) .ph{animation-delay:1.3s,2.4s}
 @keyframes jump{0%{opacity:0;transform:scale(.7,0)}45%{opacity:1;transform:scale(.94,1.12)}65%{transform:scale(1.04,.94)}82%{transform:scale(.99,1.03)}100%{transform:none}}
@@ -228,7 +229,7 @@ img.ph:not(.fit){height:548px}
  <button id="showall">Все слайды</button><button id="full">На весь экран</button>
 </div>
 <div id="all"></div>
-<script src="data.js?v=1798009122-960f"></script>
+<script src="data.js?v=1798009300-4aa9"></script>
 <script>
 {
 const T=window.TV,$=i=>document.getElementById(i);
@@ -332,4 +333,4 @@ $('full').onclick=()=>{const r=document.documentElement;if(document.fullscreenEl
 addEventListener('keydown',ev=>{if(ev.key=='Escape')$('all').classList.remove('on');if($('all').classList.contains('on')||ev.target.tagName=='SELECT')return;if(ev.key=='ArrowRight')go(1);if(ev.key=='ArrowLeft')go(-1);if(ev.key==' '&&ev.target.tagName!='BUTTON'){ev.preventDefault();pause(!run)}});
 fit();go(1);wake();
 }
-</script><script>setInterval(function(){fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=v.trim();if(v&&v!=='1798009122-960f'){var k='tv-reload-'+v;try{if(Date.now()-(+sessionStorage.getItem(k)||0)<600000)return;sessionStorage.setItem(k,Date.now())}catch(e){return}location.replace(location.pathname+'?v='+encodeURIComponent(v))}}).catch(function(){})},300000)</script></body></html>
+</script><script>setInterval(function(){fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=v.trim();if(v&&v!=='1798009300-4aa9'){var k='tv-reload-'+v;try{if(Date.now()-(+sessionStorage.getItem(k)||0)<600000)return;sessionStorage.setItem(k,Date.now())}catch(e){return}location.replace(location.pathname+'?v='+encodeURIComponent(v))}}).catch(function(){})},300000)</script></body></html>
