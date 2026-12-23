@@ -159,6 +159,24 @@ h1{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.08}
 .conf i{position:absolute;border-radius:3px;opacity:0}
 #stage .conf i{animation:conf 2.4s cubic-bezier(.1,.7,.3,1)}
 @keyframes conf{0%{opacity:1;transform:none}55%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r))}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 260px)) rotate(calc(var(--r)*2))}}
+/* все на 1 месте: слева общий результат, справа стена лидеров, до 8 карточек на странице */
+.wp{position:absolute;left:78px;top:226px;width:430px;height:782px;border-radius:28px;background:var(--red);color:#fff;padding:0 44px;overflow:hidden}
+.wp .o{font-size:360px;line-height:1;font-weight:800;letter-spacing:-.05em;margin:14px 0 0 -12px;height:332px}
+.wp .m{font-size:76px;line-height:1.05;font-weight:700;letter-spacing:-.03em}
+.wp .w{font-size:44px;line-height:1.2;font-weight:500;margin-top:14px}
+.wp .e{position:absolute;left:44px;right:30px;bottom:84px;font-size:44px;line-height:1.15;font-weight:700;letter-spacing:-.02em}
+.wall{position:absolute;left:0;top:0;width:100%;height:100%}.wall.leaf{transition:none}.wall.wait,.wall.gone{display:none}
+.wall .wg{position:absolute;left:538px;top:226px;width:1304px;height:782px;display:flex;flex-wrap:wrap;justify-content:center;align-content:space-between}
+.wall .t{position:relative;border-radius:24px;background:var(--row);overflow:hidden;margin:0 11px}
+.wall .t .ph,.wall .t img.ph:not(.fit){left:0;top:20px;bottom:auto;width:100%;height:calc(100% - 124px);object-fit:contain;object-position:50% 100%;border-radius:0}
+.wall .t .ph.fit{left:0;top:0;bottom:auto;width:100%;height:calc(100% - 104px);object-fit:cover;object-position:50% 20%;border-radius:0}
+.wall .t .c{position:absolute;left:0;right:0;bottom:0;height:104px;padding:12px 20px 0;background:var(--dark);color:#fff;font-size:35px;line-height:1.13;font-weight:700;letter-spacing:-.025em;white-space:nowrap}
+.wall .t .c span{display:block;font-weight:500}
+.dark .wall .t .c{background:#fff;color:#000}
+.wall .d{position:absolute;left:122px;top:950px;display:flex}.wall .d b{width:18px;height:18px;border-radius:9px;background:rgba(255,255,255,.45);margin-right:12px}.wall .d b.on{background:#fff;width:46px}
+#stage .wp{animation:rise2 .6s .1s cubic-bezier(.2,.9,.3,1) both}
+#stage .wall .t{animation:tile .55s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes tile{from{opacity:0;transform:translateY(90px) scale(.9)}}
 /* день рождения: шары взлетают, буквы прыгают, сотрудник мягко проявляется, вокруг мерцают искры */
 .wd{white-space:nowrap}.lt{display:inline-block}
 .rain i{position:absolute;top:-40px;border-radius:3px;opacity:0}
@@ -297,6 +315,11 @@ rating(s){const d=rank(s),wk=s.when=='monday',N=(T.places||5)-1,G=[];
  const names=g=>'<span class="nx">'+g.map((x,i)=>'<span class="'+(i?'':'on')+'"><span class="'+kz(x.name)+'">'+e(x.name)+'</span>'+(g.length>1?'<small>'+(i+1)+' из '+g.length+'</small>':'')+'</span>').join('')+'</span>';
  const val=x=>num(x.v)+(d.pct?'%':'');
  const lab=x=>s.percentOnly?'выполнение плана':d.pct?x.f+' из '+x.p+' '+plural(x.p,['','',''])+s.unit[2]:plural(x.f,s.unit);
+ const top=LOGO+'<div class="top"><div class="rt">'+e(s.title)+'</div><div class="grp">'+e(s.who)+'</div></div><div class="meta">'+e(wk?'Неделя '+T.weekPeriod:T.dailyDate)+'</div>'+(T.sample?'<div class="mark">Образец, цифры вымышлены</div>':'');
+ if(d.win.length&&!d.rest.length){const n=d.win.length,P=Math.ceil(n/8),pg=[];let a=0;for(let j=0;j<P;j++){const k=Math.ceil((n-a)/(P-j));pg.push(d.win.slice(a,a+k));a+=k}
+  const m=pg[0].length,C=m<4?m:m<5?2:m<7?3:4,H=m<4?782:380,W=Math.min(1304/C-22,m<4?620:1304);
+  return{c:wk?'dark':'',n:P,h:top+'<div class="wp"><div class="o">1</div><div class="m">место</div>'+(n>1?'<div class="w">'+'делят '+(s.who=='РГП'?'':'<br>')+n+'\u00a0'+(s.who=='РГП'?'РГП':plural(n,['риэлтор','риэлтора','риэлторов']))+'</div>':'')+'<div class="e">'+(n>1?'у каждого<br>':'')+val(d.win[0])+' '+e(s.percentOnly?'плана':lab(d.win[0]))+'</div></div>'+
+   pg.map((g,j)=>'<div class="leaf wall'+(j?' wait':'')+'"><div class="wg">'+g.map((x,i)=>'<div class="t" style="width:'+W+'px;height:'+H+'px;animation-delay:'+((j?0:.5)+i*.09).toFixed(2)+'s">'+photo(x.name)+'<div class="c'+kz(x.name)+'">'+x.name.split(' ').map((w,i)=>i?'<span>'+e(w)+'</span>':e(w)).join('')+'</div></div>').join('')+'</div>'+(P>1?'<div class="d">'+pg.map((_,q)=>'<b class="'+(q==j?'on':'')+'"></b>').join('')+'</div>':'')+'</div>').join('')}}
  return{c:wk?'dark':'',n:d.win.length,names:G.reduce((m,g)=>Math.max(m,g.length),1),h:LOGO+'<div class="top"><div class="rt">'+e(s.title)+'</div><div class="grp">'+e(s.who)+'</div></div><div class="meta">'+e(wk?'Неделя '+T.weekPeriod:T.dailyDate)+'</div>'+(T.sample?'<div class="mark">Образец, цифры вымышлены</div>':'')+
  '<div class="champ">'+d.win.map((x,i)=>'<div class="leaf'+(i?' wait':'')+'" style="z-index:'+(d.win.length-i)+'"><div class="bg"><u></u></div><div class="one">1</div>'+photo(x.name)+'<div class="band"><div class="who'+kz(x.name)+'">'+x.name.split(' ').map(e).join('<br>')+(d.win.length>1&&d.win.length<9?'<div class="dots">'+d.win.map((_,j)=>'<b class="'+(i==j?'on':'')+'"></b>').join('')+'</div>':'')+'</div><div class="q"><b'+(i?'':' class="num" data-d="2500"')+'>'+val(x)+'</b>'+e(lab(x))+'</div></div></div>').join('')+'</div>'+
  '<div class="conf">'+Array.from({length:34},(_,i)=>{const a=-3.05+i*2.96/33,v=300+i*137%330;return '<i style="--x:'+Math.round(Math.cos(a)*v*1.1)+'px;--y:'+Math.round(Math.sin(a)*v*.62)+'px;--r:'+(i*97%720-360)+'deg;width:'+(12+i%3*7)+'px;height:'+(i%2?12:24)+'px;background:'+['#fc403a','#ffd43b',wk?'#fff':'#323234','#b9aea6'][i%4]+';animation-delay:'+(2.55+i%5*.04)+'s"></i>'}).join('')+'</div>'+
