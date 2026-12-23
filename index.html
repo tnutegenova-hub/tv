@@ -229,7 +229,8 @@ img.ph:not(.fit){height:548px}
  <button id="showall">Все слайды</button><button id="full">На весь экран</button>
 </div>
 <div id="all"></div>
-<script src="data.js?v=1798009300-4aa9"></script>
+<script>document.write('<script src="data.js?'+Date.now()+'"><\/script>')</script>
+<script>if(!window.TV||!Array.isArray(TV.slides))document.write('<script src="data-backup.js?'+Date.now()+'"><\/script>')</script>
 <script>
 {
 const T=window.TV,$=i=>document.getElementById(i);
@@ -333,4 +334,6 @@ $('full').onclick=()=>{const r=document.documentElement;if(document.fullscreenEl
 addEventListener('keydown',ev=>{if(ev.key=='Escape')$('all').classList.remove('on');if($('all').classList.contains('on')||ev.target.tagName=='SELECT')return;if(ev.key=='ArrowRight')go(1);if(ev.key=='ArrowLeft')go(-1);if(ev.key==' '&&ev.target.tagName!='BUTTON'){ev.preventDefault();pause(!run)}});
 fit();go(1);wake();
 }
-</script><script>setInterval(function(){fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=v.trim();if(v&&v!=='1798009300-4aa9'){var k='tv-reload-'+v;try{if(Date.now()-(+sessionStorage.getItem(k)||0)<600000)return;sessionStorage.setItem(k,Date.now())}catch(e){return}location.replace(location.pathname+'?v='+encodeURIComponent(v))}}).catch(function(){})},300000)</script></body></html>
+</script><script>(function(){var first=null;function get(u){return fetch(u+'?'+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()})}
+function check(){Promise.all([get('version.txt'),get('data.js')]).then(function(a){var s=a.join('|');if(first===null){first=s;return}if(s===first)return;new Function(a[1]);location.replace(location.pathname+'?t='+Date.now())}).catch(function(){})}
+check();setInterval(check,120000)})()</script></body></html>
