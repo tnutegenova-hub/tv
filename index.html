@@ -305,7 +305,7 @@ holiday(s){let b='',x=0,q=7;const W=[150,210,120,260,170,140,230,180,130,220,190
 function build(s){const o=R[s.type](s),d=document.createElement('div');d.className='s '+(o.c||'');d.innerHTML=o.h;return{d,n:o.n||1,names:o.names||1,c:o.c}}
 
 let mode='auto',i=-1,cur=null,t=0,dur=1,run=true;
-const list=()=>{const mon=mode=='monday'||new Date().getDay()==1;const D=new Date(),day=D.getFullYear()+'-'+('0'+(D.getMonth()+1)).slice(-2)+'-'+('0'+D.getDate()).slice(-2);const on=T.slides.filter(s=>!(s.until&&day>s.until)).filter(s=>s.when=='daily'||s.when=='monday'&&mon);const k=s=>s.type!='rating'?2:s.when=='monday'?1:0;return on.map((s,j)=>[s,j]).sort((a,b)=>k(a[0])-k(b[0])||a[1]-b[1]).map(x=>x[0])};
+const list=()=>{const mon=mode=='monday'||new Date().getDay()==1;const D=new Date(),day=D.getFullYear()+'-'+('0'+(D.getMonth()+1)).slice(-2)+'-'+('0'+D.getDate()).slice(-2);const on=T.slides.filter(s=>!(s.until&&day>s.until)).filter(s=>s.when=='monday'?mon:s.when=='daily'&&!(mon&&s.type=='rating'));const k=s=>s.type!='rating'?2:s.when=='monday'?1:0;return on.map((s,j)=>[s,j]).sort((a,b)=>k(a[0])-k(b[0])||a[1]-b[1]).map(x=>x[0])};
 function show(s){const st=$('stage');st.querySelectorAll('.s.out').forEach(x=>x.remove());if(cur){const o=cur.d;o.classList.add('out');setTimeout(()=>o.remove(),520)}
  cur=build(s);cur.id=s.id;st.appendChild(cur.d);t=0;dur=Math.max(s.seconds||T.seconds,cur.n*T.flipSeconds,Math.min(60,cur.names*(T.nameSeconds||3)));cur.d.querySelectorAll('.cnt,.num').forEach(count);$('bar').className=cur.c=='red'?'redbar':'';paint()}
 /* сумма набегает от нуля */
