@@ -231,7 +231,7 @@ img.ph:not(.fit){height:548px}
 <div id="stage"><div id="bar"></div></div>
 <div id="ctl">
  <button id="prev" aria-label="Предыдущий слайд">Назад</button><button id="play">Пауза</button><button id="next" aria-label="Следующий слайд">Вперёд</button>
- <select id="mode" aria-label="Режим показа"><option value="auto">Авто по дню недели</option><option value="monday">Показать как в понедельник</option></select>
+ <select id="mode" aria-label="Режим показа"><option value="auto">Авто по дню недели</option><option value="daily">Ежедневный рейтинг</option><option value="monday">Еженедельный рейтинг</option></select>
  <button id="showall">Все слайды</button><button id="full">На весь экран</button>
 </div>
 <div id="all"></div>
@@ -255,7 +255,7 @@ tablet:'<rect x="2.500" y="4.500" width="19" height="14" rx="2"/><path d="M10 16
 watch:'<rect x="6.500" y="6.500" width="11" height="11" rx="3"/><path d="M8.500 6.500 9.500 1.500h5l1 5M8.500 17.500l1 5h5l1-5M12 9.500V12l2 1"/>'};
 const svg=k=>'<svg viewBox="0 0 24 24">'+(I[k]||I.sign)+'</svg>';
 /* заглушка вместо фото: силуэт сотрудника с красным ланьярдом */
-const person=name=>{const h=[...name].reduce((a,c)=>a+c.charCodeAt(0),0),w=/а$/.test(name.trim().split(' ')[1]||''),c=['#26262a','#f3f3f4','#27364f'][h%3],sh=c=='#f3f3f4'?'#dcdcdf':'#fff';
+const person=name=>{const h=[...name].reduce((a,c)=>a+c.charCodeAt(0),0),W=name.trim().split(/\s+/),w=/(ова|ева|ёва|ина|ая)$/i.test(W[0])||!/(ов|ев|ёв|ин|ий)$/i.test(W[0])&&/а$/.test(W[1]||''),c=['#26262a','#f3f3f4','#27364f'][h%3],sh=c=='#f3f3f4'?'#dcdcdf':'#fff';
 return '<svg class="ph" viewBox="0 0 600 560" preserveAspectRatio="xMidYMax meet">'+(w?'<path fill="#2b2422" d="M188 330C172 60 222 22 300 22s128 38 112 308z"/>':'')+
 '<path fill="'+c+'" d="M84 560c0-150 34-196 126-216l48-18h84l48 18c92 20 126 66 126 216z"/><path fill="#cfae98" d="M258 260h84v78l-42 44-42-44z"/><path fill="'+sh+'" d="m256 322 44 58-38 34-32-70zM344 322l-44 58 38 34 32-70z"/>'+
 '<g transform="translate(-60 0) scale(1.2 1)"><path fill="#dfc0aa" d="M228 142c0-62 28-90 72-90s72 28 72 90c0 80-32 142-72 142s-72-62-72-142z"/>'+
@@ -270,7 +270,7 @@ const num=v=>String(v).replace('.',',');
 const plural=(n,u)=>{const a=n%100,b=n%10;return a>10&&a<20?u[2]:b==1?u[0]:b>1&&b<5?u[1]:u[2]};
 /* расчёт мест: равный результат = одно место, следующее место без пропуска */
 function rank(s){const pct=s.rows.some(r=>r.length>2);
- const a=s.rows.filter(r=>!pct||r[2]>0).map(r=>({name:r[0],f:r[1],p:r[2],v:pct?Math.round(r[1]/r[2]*1000)/10:r[1]})).sort((x,y)=>y.v-x.v||x.name.localeCompare(y.name,'ru'));
+ const a=s.rows.filter(r=>!pct||r[2]>0).map(r=>({name:r[0],f:r[1],p:r[2],v:pct?Math.round(r[1]/r[2]*100):r[1]})).sort((x,y)=>y.v-x.v||x.name.localeCompare(y.name,'ru'));
  let k=0,l=null;a.forEach(x=>{if(x.v!==l){k++;l=x.v}x.k=k});
  return{pct,win:a.filter(x=>x.k==1),rest:a.filter(x=>x.k>1&&x.k<=(T.places||5)),max:a.length?a[0].v:1}}
 const head=(tag,meta)=>LOGO+'<div class="tag">'+e(tag)+'</div><div class="meta">'+(T.sample?'<i>Образец</i>':'')+(meta?'<span>'+e(meta)+'</span>':'')+'</div>';
@@ -279,11 +279,12 @@ const R={
 rating(s){const d=rank(s),wk=s.when=='monday',N=(T.places||5)-1,G=[];
  /* одна строка = одно место; при равном результате имена сменяют друг друга */
  d.rest.forEach(x=>{(G[x.k-2]=G[x.k-2]||[]).push(x)});
+ G.forEach((g,j)=>{if(g.length>(T.maxNames||10))G[j]=[{...g[0],name:g.length+' '+(s.who=='РГП'?'РГП':plural(g.length,['риэлтор','риэлтора','риэлторов']))}]});
  const names=g=>'<span class="nx">'+g.map((x,i)=>'<span class="'+(i?'':'on')+'"><span class="'+kz(x.name)+'">'+e(x.name)+'</span>'+(g.length>1?'<small>'+(i+1)+' из '+g.length+'</small>':'')+'</span>').join('')+'</span>';
  const val=x=>num(x.v)+(d.pct?'%':'');
  const lab=x=>s.percentOnly?'выполнение плана':d.pct?x.f+' из '+x.p+' '+plural(x.p,['','',''])+s.unit[2]:plural(x.f,s.unit);
- return{c:wk?'dark':'',n:d.win.length,names:G.reduce((m,g)=>Math.max(m,g.length),1),h:LOGO+'<div class="top"><div class="rt">'+e(s.title)+'</div><div class="grp">'+e(s.who)+'</div></div><div class="meta">'+e(wk?'Неделя '+T.weekPeriod:'на '+T.dailyDate)+'</div>'+(T.sample?'<div class="mark">Образец, цифры вымышлены</div>':'')+
- '<div class="champ">'+d.win.map((x,i)=>'<div class="leaf'+(i?' wait':'')+'" style="z-index:'+(d.win.length-i)+'"><div class="bg"><u></u></div><div class="one">1</div>'+photo(x.name)+'<div class="band"><div class="who'+kz(x.name)+'">'+x.name.split(' ').map(e).join('<br>')+(d.win.length>1?'<div class="dots">'+d.win.map((_,j)=>'<b class="'+(i==j?'on':'')+'"></b>').join('')+'</div>':'')+'</div><div class="q"><b'+(i?'':' class="num" data-d="2500"')+'>'+val(x)+'</b>'+e(lab(x))+'</div></div></div>').join('')+'</div>'+
+ return{c:wk?'dark':'',n:d.win.length,names:G.reduce((m,g)=>Math.max(m,g.length),1),h:LOGO+'<div class="top"><div class="rt">'+e(s.title)+'</div><div class="grp">'+e(s.who)+'</div></div><div class="meta">'+e(wk?'Неделя '+T.weekPeriod:T.dailyDate)+'</div>'+(T.sample?'<div class="mark">Образец, цифры вымышлены</div>':'')+
+ '<div class="champ">'+d.win.map((x,i)=>'<div class="leaf'+(i?' wait':'')+'" style="z-index:'+(d.win.length-i)+'"><div class="bg"><u></u></div><div class="one">1</div>'+photo(x.name)+'<div class="band"><div class="who'+kz(x.name)+'">'+x.name.split(' ').map(e).join('<br>')+(d.win.length>1&&d.win.length<9?'<div class="dots">'+d.win.map((_,j)=>'<b class="'+(i==j?'on':'')+'"></b>').join('')+'</div>':'')+'</div><div class="q"><b'+(i?'':' class="num" data-d="2500"')+'>'+val(x)+'</b>'+e(lab(x))+'</div></div></div>').join('')+'</div>'+
  '<div class="conf">'+Array.from({length:34},(_,i)=>{const a=-3.05+i*2.96/33,v=300+i*137%330;return '<i style="--x:'+Math.round(Math.cos(a)*v*1.1)+'px;--y:'+Math.round(Math.sin(a)*v*.62)+'px;--r:'+(i*97%720-360)+'deg;width:'+(12+i%3*7)+'px;height:'+(i%2?12:24)+'px;background:'+['#fc403a','#ffd43b',wk?'#fff':'#323234','#b9aea6'][i%4]+';animation-delay:'+(2.55+i%5*.04)+'s"></i>'}).join('')+'</div>'+
  '<div class="list"><div class="pg" style="grid-template-rows:repeat('+N+',minmax(0,1fr))">'+G.map((g,j)=>{const x=g[0];return '<div class="r'+'" style="animation-delay:'+(.3+(G.length-1-j)*.4).toFixed(2)+'s"><div class="n">'+x.k+'</div><div class="nm">'+names(g)+'</div><div class="v"><span class="num" data-d="'+Math.round(400+(G.length-1-j)*400)+'">'+val(x)+'</span>'+(d.pct&&!s.percentOnly&&g.length==1?'<small>'+x.f+' из '+x.p+'</small>':'')+'</div></div>'}).join('')+'</div></div>'}},
 contest(s){let bars='',x=0,q=5;while(x<100){q=(q*31+7)%97;const w=[2,3,5,7][q%4];bars+='<rect x="'+x+'" y="0" width="'+w+'" height="336"/>';x+=w+[2,3,4][q%3]}
@@ -311,34 +312,47 @@ holiday(s){let b='',x=0,q=7;const W=[150,210,120,260,170,140,230,180,130,220,190
 function build(s){const o=R[s.type](s),d=document.createElement('div');d.className='s '+(o.c||'');d.innerHTML=o.h;return{d,n:o.n||1,names:o.names||1,c:o.c}}
 
 let mode='auto',i=-1,cur=null,t=0,dur=1,run=true;
-const list=()=>{const mon=mode=='monday'||new Date().getDay()==1;const D=new Date(),day=D.getFullYear()+'-'+('0'+(D.getMonth()+1)).slice(-2)+'-'+('0'+D.getDate()).slice(-2);const on=T.slides.filter(s=>!(s.until&&day>s.until)).filter(s=>s.when=='monday'?mon:s.when=='daily'&&!(mon&&s.type=='rating'));const k=s=>s.type!='rating'?2:s.when=='monday'?1:0;return on.map((s,j)=>[s,j]).sort((a,b)=>k(a[0])-k(b[0])||a[1]-b[1]).map(x=>x[0])};
+/* понедельник: только еженедельные рейтинги, остальные дни: только ежедневные; инфо-слайды всегда */
+/* рейтинги и именинники: таблица -> память браузера -> snapshot. dataDay: за какой день получены именинники */
+let dataDay='';
+const today=()=>{const D=new Date();return D.getFullYear()+'-'+('0'+(D.getMonth()+1)).slice(-2)+'-'+('0'+D.getDate()).slice(-2)};
+function csv(x){const R=[];let r=[],c='',q=false;for(let j=0;j<x.length;j++){const a=x[j];if(q){if(a=='"'){if(x[j+1]=='"'){c+='"';j++}else q=false}else c+=a}else if(a=='"')q=true;else if(a==','){r.push(c);c=''}else if(a=='\n'){r.push(c);R.push(r);r=[];c=''}else if(a!='\r')c+=a}if(c||r.length){r.push(c);R.push(r)}return R}
+function apply(D){const g=id=>D.filter(r=>r[0]==id&&r[1]),d=g('день')[0],w=g('неделя')[0];if(!d||!w)return false;
+ T.dailyDate=d[1];dataDay=d[2];T.weekPeriod=w[1];
+ T.slides.forEach(s=>{if(s.type=='rating')s.rows=g(s.id).filter(r=>+r[2]>0).map(r=>s.percentOnly?[r[1],+r[2],100]:[r[1],+r[2]]);if(s.type=='birthday')s.people=g(s.id).map(r=>[r[1],String(r[2]).replace(/^Риэлтор/,'риэлтор').replace(/^АУП$/,'')])});return true}
+const ready=s=>s.type=='rating'?s.rows.length>0:s.type=='birthday'?s.people.length>0&&dataDay==today():true;
+apply(T.snapshot);
+if(T.sheet){try{const c=JSON.parse(localStorage.getItem('tv-data'));if(c)apply(c)}catch(x){}}
+function pull(){if(!T.sheet)return Promise.resolve();return fetch(T.sheet+(T.sheet.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(x=>{const D=csv(x);if(!D[0]||D[0][0].replace(/^\ufeff/,'')!='Слайд'||!apply(D))throw 0;try{localStorage.setItem('tv-data',JSON.stringify(D))}catch(x){}}).catch(()=>{})}
+setInterval(pull,(T.sheetMinutes||10)*60000);
+const list=()=>{const mon=mode=='monday'||mode=='auto'&&new Date().getDay()==1;const D=new Date(),day=D.getFullYear()+'-'+('0'+(D.getMonth()+1)).slice(-2)+'-'+('0'+D.getDate()).slice(-2);const on=T.slides.filter(s=>!(s.until&&day>s.until)&&ready(s)).filter(s=>s.type=='rating'?s.when==(mon?'monday':'daily'):s.when=='daily'||s.when=='monday'&&mon);const k=s=>s.type=='rating'?0:1;return on.map((s,j)=>[s,j]).sort((a,b)=>k(a[0])-k(b[0])||a[1]-b[1]).map(x=>x[0])};
 function show(s){const st=$('stage');st.querySelectorAll('.s.out').forEach(x=>x.remove());if(cur){const o=cur.d;o.classList.add('out');setTimeout(()=>o.remove(),520)}
- cur=build(s);cur.id=s.id;st.appendChild(cur.d);t=0;dur=Math.max(s.seconds||T.seconds,cur.n*T.flipSeconds,Math.min(60,cur.names*(T.nameSeconds||3)));cur.d.querySelectorAll('.cnt,.num').forEach(count);$('bar').className=cur.c=='red'?'redbar':'';paint()}
+ cur=build(s);cur.id=s.id;st.appendChild(cur.d);t=0;dur=Math.max(s.seconds||T.seconds,cur.n*(cur.f=Math.max(2,Math.min(T.flipSeconds,60/cur.n))),Math.min(60,cur.names*(T.nameSeconds||3)));cur.d.querySelectorAll('.cnt,.num').forEach(count);$('bar').className=cur.c=='red'?'redbar':'';paint()}
 /* сумма набегает от нуля */
 function count(el){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const full=el.textContent,m=full.match(/\d[\d\s,]*/);if(!m)return;
  const raw=m[0].trim(),dec=(raw.split(',')[1]||'').length,N=+raw.replace(/\s/g,'').replace(',','.'),step=N>=10000?1000:Math.pow(10,-dec),t0=performance.now()+(+el.dataset.d||800),len=N>=10000?1400:800;
  (function f(){const k=Math.min(1,Math.max(0,(performance.now()-t0)/len)),v=Math.round(N*(1-Math.pow(1-k,3))/step)*step;el.textContent=k==1?full:full.replace(raw,v.toFixed(dec).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0'));if(k<1&&(el.isConnected||k==0))requestAnimationFrame(f)})()}
-function paint(){const w=Math.min(cur.n-1,Math.floor(t/T.flipSeconds));
+function paint(){const w=Math.min(cur.n-1,Math.floor(t/cur.f));
  $('bar').style.width=Math.min(100,t/dur*100)+'%';
  const m=Math.floor(t/(T.nameSeconds||3));
  if(cur.m!==m){cur.m=m;cur.d.querySelectorAll('.nx').forEach(x=>{const c=x.children,n=c.length,k=m%n;if(n>1)for(let j=0;j<n;j++)c[j].className=j==k?'on':m&&j==(k+n-1)%n?'up':''})}
  if(cur.w!==w){cur.w=w;cur.d.querySelectorAll('.leaf').forEach((x,j)=>{x.classList.toggle('gone',j<w);x.classList.toggle('wait',j>w)})}}
-function go(k){const l=list();if(!l.length)return;const at=cur?l.findIndex(s=>s.id==cur.id):-1;i=((at<0?i:at)+k+l.length)%l.length;show(l[i])}
+function go(k){const l=list();if(!l.length)return;const at=cur?l.findIndex(s=>s.id==cur.id):-1;i=at<0?0:(at+k+l.length)%l.length;show(l[i])}
 let last=Date.now();setInterval(()=>{const n=Date.now(),dt=Math.min(.5,(n-last)/1000);last=n;if(!run||!cur||$('all').classList.contains('on'))return;t+=dt;if(t>=dur)go(1);else paint()},100);
 function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);$('stage').style.transform='translate('+(innerWidth-1920*k)/2+'px,'+(innerHeight-1080*k)/2+'px) scale('+k+')';document.querySelectorAll('.th').forEach(b=>{b.firstChild.style.transform='scale('+b.clientWidth/1920+')'})}
 addEventListener('resize',fit);
 function pause(v){run=v;$('play').textContent=v?'Пауза':'Продолжить'}
 function openAll(){const a=$('all');a.innerHTML='<button class="x">Закрыть</button>';
  [['Ежедневный рейтинг',s=>s.type=='rating'&&s.when!='monday'],['Итоги недели, по понедельникам',s=>s.type=='rating'&&s.when=='monday'],['Инфо-слайды',s=>s.type!='rating']].forEach(g=>{const h=document.createElement('h2');h.textContent=g[0];const d=document.createElement('div');d.className='grid';
- T.slides.filter(g[1]).forEach(s=>{const b=document.createElement('button');b.className='th';b.setAttribute('aria-label',(s.title||'')+(s.who?', '+s.who:''));b.appendChild(build(s).d);b.onclick=()=>{a.classList.remove('on');show(s);wake()};d.appendChild(b)});a.append(h,d)});
+ T.slides.filter(s=>s.when!='off'&&ready(s)&&g[1](s)).forEach(s=>{const b=document.createElement('button');b.className='th';b.setAttribute('aria-label',(s.title||'')+(s.who?', '+s.who:''));b.appendChild(build(s).d);b.onclick=()=>{a.classList.remove('on');show(s);wake()};d.appendChild(b)});a.append(h,d)});
  a.querySelector('.x').onclick=()=>a.classList.remove('on');a.classList.add('on');fit()}
 let hid;function wake(){$('ctl').classList.remove('hide');document.body.style.cursor='';clearTimeout(hid);hid=setTimeout(()=>{if(!$('ctl').contains(document.activeElement)||document.activeElement.tagName!='SELECT'){$('ctl').classList.add('hide');document.body.style.cursor='none'}},5000)}
 ['mousemove','touchstart','keydown'].forEach(x=>addEventListener(x,wake,{passive:true}));
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('play').onclick=()=>pause(!run);$('showall').onclick=openAll;
-$('mode').onchange=ev=>{mode=ev.target.value;ev.target.blur();if(mode=='monday'){const s=list().find(s=>s.when=='monday');if(s)show(s)}};
+$('mode').onchange=ev=>{mode=ev.target.value;ev.target.blur();const s=list()[0];if(s)show(s)};
 $('full').onclick=()=>{const r=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else if(r.requestFullscreen)r.requestFullscreen().catch(()=>{})};
 addEventListener('keydown',ev=>{if(ev.key=='Escape')$('all').classList.remove('on');if($('all').classList.contains('on')||ev.target.tagName=='SELECT')return;if(ev.key=='ArrowRight')go(1);if(ev.key=='ArrowLeft')go(-1);if(ev.key==' '&&ev.target.tagName!='BUTTON'){ev.preventDefault();pause(!run)}});
-fit();go(1);wake();
+fit();Promise.race([pull(),new Promise(r=>setTimeout(r,4000))]).then(()=>{go(1);wake()});
 }
 </script><script>(function(){var first=null;function get(u){return fetch(u+'?'+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()})}
 function check(){Promise.all([get('version.txt'),get('data.js')]).then(function(a){var s=a.join('|');if(first===null){first=s;return}if(s===first)return;new Function(a[1]);location.replace(location.pathname+'?t='+Date.now())}).catch(function(){})}
