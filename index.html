@@ -159,7 +159,7 @@ h1{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.08}
 .conf i{position:absolute;border-radius:3px;opacity:0}
 #stage .conf i{animation:conf 2.4s cubic-bezier(.1,.7,.3,1)}
 @keyframes conf{0%{opacity:1;transform:none}55%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r))}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 260px)) rotate(calc(var(--r)*2))}}
-/* день рождения: шары взлетают, буквы прыгают, сотрудник выскакивает из карточки и пританцовывает */
+/* день рождения: шары взлетают, буквы прыгают, сотрудник мягко проявляется, вокруг мерцают искры */
 .wd{white-space:nowrap}.lt{display:inline-block}
 .rain i{position:absolute;top:-40px;border-radius:3px;opacity:0}
 #stage .rain i{animation:rain linear infinite}
@@ -175,13 +175,19 @@ h1{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.08}
 #stage .bday .win{animation:cin .7s .9s cubic-bezier(.2,1.2,.4,1) both}
 .bday .ph{transform-origin:50% 100%}
 .bday .dots{top:auto;bottom:-42px;right:6px}.bday .dots b{background:rgba(255,255,255,.5)}.bday .dots b.on{background:#fff}
-#stage .bday .leaf:not(.wait):not(.gone) .ph{animation:jump .9s .5s both,dance 2.4s 1.6s ease-in-out infinite}
-#stage .bday .leaf:first-child:not(.gone) .ph{animation-delay:1.3s,2.4s}
-@keyframes jump{0%{opacity:0;transform:scale(.7,0)}45%{opacity:1;transform:scale(.94,1.12)}65%{transform:scale(1.04,.94)}82%{transform:scale(.99,1.03)}100%{transform:none}}
-@keyframes dance{0%,50%,100%{transform:none}25%{transform:skewX(-2.500deg) scaleY(1.025)}75%{transform:skewX(2.500deg) scaleY(1.025)}}
-#stage .bday .leaf:not(.wait) .plate{animation:pop2 .5s 1.2s cubic-bezier(.2,1.6,.4,1) both}
+/* фото: плавно проявляется и очень медленно приближается, без деформаций */
+.bday .leaf{transition:opacity .5s ease}
+.bday .leaf.gone{transform:none;opacity:0}
+.bday .leaf.gone,.bday .leaf.gone .ph{pointer-events:none}
+#stage .bday .leaf:not(.wait) .ph{animation:soft .9s .5s cubic-bezier(.2,.7,.2,1) both,zoom 7s 1.4s ease-out forwards}
+#stage .bday .leaf:first-child .ph{animation-delay:1.3s,2.4s}
+@keyframes soft{from{opacity:0;transform:scale(.95)}}
+@keyframes zoom{from{transform:none}to{transform:scale(1.045)}}
+.spark{position:absolute;fill:#ffd43b}
+#stage .spark{animation:spark 2.8s ease-in-out infinite both}
+@keyframes spark{0%,100%{transform:scale(.2) rotate(-30deg);opacity:0}45%,60%{transform:none;opacity:1}}
+#stage .bday .leaf:not(.wait) .plate{animation:soft .6s .8s ease-out both}
 #stage .bday .leaf:first-child .plate{animation-delay:2s}
-@keyframes pop2{from{opacity:0;transform:scale(.4)}}
 /* инфо */
 .tt{position:absolute;left:78px;top:240px;width:900px;font-size:84px}
 .chip{display:inline-block;background:var(--red);color:#fff;border-radius:14px;padding:12px 26px;font-size:36px;font-style:italic;font-weight:700}
@@ -293,7 +299,7 @@ newbie(s){return{c:'dark',h:'<svg class="abs badge" style="left:78px;top:148px;o
 birthday(s){const b=(x,y,r,c)=>'<g class="fly" style="animation-delay:'+(.3+x%7*.12).toFixed(2)+'s"><g class="bal" style="animation-delay:-'+(x%5)+'s"><path d="M'+x+' '+(y+r*1.2)+'q-30 160 10 340" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+r*1.2+'" fill="'+c+'"/><path d="m'+(x-14)+' '+(y+r*1.2+16)+' 14-20 14 20z" fill="'+c+'"/></g></g>';
  return{c:'red',n:s.people.length,h:'<svg class="abs rays" style="overflow:visible;left:382px;top:-450px" width="2000" height="2000" viewBox="-1000 -1000 2000 2000">'+Array.from({length:14},(_,i)=>'<path d="M0 0-204-1700H204z" transform="rotate('+i*360/14+')" fill="#fff" opacity=".09"/>').join('')+'</svg><div class="rain">'+Array.from({length:34},(_,i)=>'<i style="left:'+(i*569%1900)+'px;width:'+(12+i%3*6)+'px;height:'+(i%2?12:24)+'px;background:'+['#fff','#ffd43b','#323234','#f6f0eb'][i%4]+';animation-duration:'+(5+i*3%5)+'s;animation-delay:-'+(i*2.3%9).toFixed(1)+'s"></i>').join('')+'</div><svg class="abs" style="left:0;top:0" width="1920" height="1080">'+b(1010,330,92,'#fff')+b(1770,420,108,'#323234')+b(1660,250,74,'#f6f0eb')+b(1020,640,66,'#323234')+'</svg>'+head(s.tag)+
  '<h1 class="abs" style="left:78px;top:300px;width:860px;font-size:138px;font-style:italic;line-height:1" aria-label="'+e(s.title)+'">'+(()=>{let k=0;return s.title.split(' ').map(w=>'<span class="wd">'+[...w].map(c=>'<span class="lt" style="animation-delay:'+(.5+k*.05).toFixed(2)+'s,'+(4+k++*.07).toFixed(2)+'s">'+e(c)+'</span>').join('')+'</span>').join(' ')})()+'</h1><div class="abs wish" style="left:78px;top:680px;width:790px;font-size:46px;line-height:1.35;font-weight:500">'+e(s.text)+'</div>'+
- '<div class="abs bday" style="left:1000px;top:-54px;width:800px;height:1200px;transform:scale(1.18);transform-origin:0 50%">'+leaves(s.people)+'</div>'}},
+ '<div class="abs bday" style="left:1000px;top:-54px;width:800px;height:1200px;transform:scale(1.18);transform-origin:0 50%">'+leaves(s.people)+[[18,342,70,1.9],[-34,520,46,3.1],[92,300,40,2.6],[654,560,64,2.3],[640,800,44,3.5],[-26,812,60,2.9]].map(k=>'<svg class="spark" viewBox="0 0 24 24" style="left:'+k[0]+'px;top:'+k[1]+'px;width:'+k[2]+'px;height:'+k[2]+'px;animation-delay:'+k[3]+'s"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>').join('')+'</div>'}},
 news(s){return{h:head(s.tag)+'<h1 class="tt" style="top:250px;width:920px;font-size:88px">'+e(s.title)+'</h1><div class="abs" style="left:78px;bottom:96px;width:900px"><div style="font-size:42px;line-height:1.4;font-weight:500;margin-bottom:40px">'+e(s.text)+'</div><span class="chip" style="font-size:42px">'+e(s.accent)+'</span></div>'+
  '<div class="abs" style="left:1080px;top:190px;width:762px;height:794px;border-radius:24px;background:var(--sand);overflow:hidden">'+(s.image?'<img src="'+e(s.image)+'" alt="" style="width:100%;height:100%;object-fit:cover">':'<svg viewBox="0 0 762 794" width="762" height="794"><path d="M0 794V430l250-190 130 98v456z" fill="#fc403a"/><path d="M380 794V210l382 170v414z" fill="#323234"/><g fill="#f6f0eb"><path d="m440 330 322 112v46L440 390zM440 450l322 82v46L440 510zM440 570l322 52v46L440 630zM440 690l322 22v46L440 750z"/><path d="M80 520h90v110H80zM220 520h90v110h-90zM80 684h90v110H80z"/></g><circle cx="640" cy="130" r="58" fill="#fff"/></svg>')+'</div>'}},
 holiday(s){let b='',x=0,q=7;const W=[150,210,120,260,170,140,230,180,130,220,190];W.forEach((w,i)=>{const h=[250,360,200,310,440,240,380,290,420,330,260][i];b+='<rect x="'+x+'" y="'+(1080-h)+'" width="'+(w+2)+'" height="'+h+'" fill="'+(i%3==1?'#fc403a':i%3?'#1f1f21':'#48484c')+'"/>';
