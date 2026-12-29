@@ -154,7 +154,7 @@ window.TV = {
       note: "Для новых сотрудников, нанятых с 1 декабря 2026. Подробности в HR-отделе или у своего РГП" },
     { id: "birthday", type: "birthday", when: "daily", tag: "День рождения", title: "С днём рождения!", text: "Желаем крепкого здоровья, сильных сделок и благодарных клиентов" },
     /* ролик на весь экран, без звука. Слайд длится столько же, сколько ролик */
-    { id: "bot", type: "video", when: "daily", title: "Бот агентства, скоро в Telegram", seconds: 25, src: "video/bot-agentstva.mp4", poster: "video/bot-agentstva.webp" },
+    { id: "bot", type: "video", when: "daily", title: "Джарвис, как подключиться", seconds: 60, src: "video/jarvis.mp4", poster: "video/jarvis.webp" },
     { id: "holiday", type: "holiday", when: "daily", until: "2027-01-10", snow: true, title: "С Новым годом!", text: "Пусть в каждом доме будет тепло, а в каждой сделке счастливые новосёлы", sign: "Команда «Этажи Астана»" }
   ],
   /* копия таблицы на 23.12.2026 */
