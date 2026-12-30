@@ -7,6 +7,7 @@
 <style>
 @font-face{font-family:"Circe Etagi";font-weight:400 500;font-display:swap;src:url(fonts/circe-regular.woff2) format("woff2")}
 @font-face{font-family:"Circe Etagi";font-weight:600 700;font-display:swap;src:url(fonts/circe-bold.woff2) format("woff2")}
+@font-face{font-family:"Great Vibes TV";font-display:swap;src:url(fonts/great-vibes-cyrillic.woff2) format("woff2")}
 @font-face{font-family:"Circe Etagi";font-weight:800;font-display:swap;src:url(fonts/circe-extrabold.woff2) format("woff2")}
 /* в этих файлах Circe нет казахских букв и знака тенге: такие имена целиком набираются Inter */
 .kz{font-family:Inter,"Helvetica Neue",Arial,sans-serif}
@@ -177,6 +178,39 @@ h1{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.08}
 #stage .wp{animation:rise2 .6s .1s cubic-bezier(.2,.9,.3,1) both}
 #stage .wall .t{animation:tile .55s cubic-bezier(.2,1.2,.4,1) both}
 @keyframes tile{from{opacity:0;transform:translateY(90px) scale(.9)}}
+/* новогодний конкурс «Горячие задатки» */
+.s.hot{background:radial-gradient(900px 620px at 24% 34%,#6a1430,rgba(106,20,48,0)),radial-gradient(1000px 560px at 74% 66%,#5a1024,rgba(90,16,36,0)),radial-gradient(1300px 420px at 40% 112%,#6b2413,rgba(107,36,19,0)),#27030f;color:#fff}
+.hot .art{position:absolute;right:0;top:0;width:600px;height:1080px}
+.hot .gl{position:absolute;left:1346px;top:500px;width:680px;height:680px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.55),rgba(255,150,50,.2) 38%,rgba(255,140,40,0) 68%)}
+.hot .tag{background:#f3d592;color:#27030f}
+.hot .g{color:#f3d592}
+.hot h1{position:absolute;left:92px;top:150px;margin:0;padding:20px 60px 30px 20px;font:400 194px/1.15 "Great Vibes TV","Circe Etagi",cursive;color:#f3d592;white-space:nowrap}
+.hot .dt{position:absolute;right:560px;top:74px;height:74px;font-size:50px;line-height:74px;font-weight:600;white-space:nowrap}
+.hot .big{position:absolute;left:78px;top:452px;font-size:148px;line-height:1;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+.hot .for{position:absolute;left:78px;top:606px;font-size:50px;line-height:1.1;font-weight:500;white-space:nowrap}
+.hot .pill{position:absolute;left:78px;top:684px;height:72px;padding:0 32px;border-radius:36px;background:#f3d592;color:#27030f;font-size:42px;line-height:70px;font-weight:700;white-space:nowrap}
+.hot .bx{position:absolute;left:610px;top:436px;width:850px;height:330px;border:2px solid #d9b566;border-radius:26px;background:rgba(30,2,12,.72);padding:18px 32px 0}
+.hot .bx .cap{font-size:34px;line-height:46px;font-weight:500;white-space:nowrap}
+.hot .rw{display:grid;grid-template-columns:200px 1fr 1fr 1fr;align-items:center;text-align:right;height:92px;font-size:46px;font-weight:800;letter-spacing:-.025em;white-space:nowrap}
+.hot .rw>:first-child{white-space:normal;text-align:left;font-size:34px;line-height:1.05;font-weight:600;letter-spacing:-.01em}
+.hot .rw.hd{height:52px;font-size:30px;font-weight:500;letter-spacing:0}.hot .rw+.rw+.rw{border-top:1px solid rgba(217,181,102,.6)}
+.hot .ft{position:absolute;left:78px;top:818px;width:1382px;display:grid;grid-template-columns:repeat(2,1fr);grid-gap:26px 40px}
+.hot .ft b{display:block;font-size:46px;line-height:1.12;font-weight:700;letter-spacing:-.02em}.hot .ft span{font-size:34px;line-height:1.2;font-weight:500}
+.hot .sp i{position:absolute;left:1686px;top:846px;width:9px;height:9px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 12px 3px rgba(255,190,80,.8);opacity:0}
+.hot .st{position:absolute;width:34px;height:34px;fill:#d9b566}
+#stage .hot h1{animation:pen 2.2s .4s cubic-bezier(.45,.1,.4,1) both}
+@keyframes pen{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+#stage .hot .art{animation:fade 1.2s both}
+#stage .hot .gl{animation:gl 1.7s ease-in-out infinite}
+@keyframes gl{0%,100%{opacity:.55;transform:scale(.94)}22%{opacity:1;transform:scale(1.04)}40%{opacity:.7;transform:scale(.98)}66%{opacity:.95;transform:scale(1.06)}}
+#stage .hot .sp i{animation:spk 2.4s cubic-bezier(.1,.6,.4,1) infinite}
+@keyframes spk{0%{opacity:0;transform:none}8%{opacity:1}60%{opacity:.9}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
+#stage .hot .st{animation:tws 3.6s ease-in-out infinite}
+@keyframes tws{0%,100%{opacity:.35;transform:rotate(var(--r)) scale(.8)}50%{opacity:1;transform:rotate(var(--r)) scale(1.1)}}
+#stage .hot .big{animation:onein .6s 2.2s cubic-bezier(.2,1.5,.4,1) both;transform-origin:0 50%}
+#stage .hot .for{animation:in .6s 2.5s both}#stage .hot .pill{animation:in .6s 2.8s both}#stage .hot .bx{animation:in .7s 3.1s both}
+#stage .hot .rw{animation:rise .5s both ease-out}
+#stage .hot .ft div{animation:in .6s both}
 /* день рождения: шары взлетают, буквы прыгают, сотрудник мягко проявляется, вокруг мерцают искры */
 .wd{white-space:nowrap}.lt{display:inline-block}
 .rain i{position:absolute;top:-40px;border-radius:3px;opacity:0}
@@ -340,6 +374,12 @@ birthday(s){const b=(x,y,r,c)=>'<g class="fly" style="animation-delay:'+(.3+x%7*
  '<div class="abs bday" style="left:1000px;top:-54px;width:800px;height:1200px;transform:scale(1.18);transform-origin:0 50%">'+leaves(s.people)+[[18,342,70,1.9],[-34,520,46,3.1],[92,300,40,2.6],[654,560,64,2.3],[640,800,44,3.5],[-26,812,60,2.9]].map(k=>'<svg class="spark" viewBox="0 0 24 24" style="left:'+k[0]+'px;top:'+k[1]+'px;width:'+k[2]+'px;height:'+k[2]+'px;animation-delay:'+k[3]+'s"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>').join('')+'</div>'}},
 news(s){return{h:head(s.tag)+'<h1 class="tt" style="top:250px;width:920px;font-size:88px">'+e(s.title)+'</h1><div class="abs" style="left:78px;bottom:96px;width:900px"><div style="font-size:42px;line-height:1.4;font-weight:500;margin-bottom:40px">'+e(s.text)+'</div><span class="chip" style="font-size:42px">'+e(s.accent)+'</span></div>'+
  '<div class="abs" style="left:1080px;top:190px;width:762px;height:794px;border-radius:24px;background:var(--sand);overflow:hidden">'+(s.image?'<img src="'+e(s.image)+'" alt="" style="width:100%;height:100%;object-fit:cover">':'<svg viewBox="0 0 762 794" width="762" height="794"><path d="M0 794V430l250-190 130 98v456z" fill="#fc403a"/><path d="M380 794V210l382 170v414z" fill="#323234"/><g fill="#f6f0eb"><path d="m440 330 322 112v46L440 390zM440 450l322 82v46L440 510zM440 570l322 52v46L440 630zM440 690l322 22v46L440 750z"/><path d="M80 520h90v110H80zM220 520h90v110h-90zM80 684h90v110H80z"/></g><circle cx="640" cy="130" r="58" fill="#fff"/></svg>')+'</div>'}},
+hot(s){const star='<path d="M12 1.200 15.200 8.700 23.300 9.400 17.200 14.700 19 22.600 12 18.400 5 22.600 6.800 14.700.7 9.400 8.800 8.700z"/>';
+ return{c:'hot',h:'<img class="art" src="'+e(s.art)+'" alt=""><div class="gl"></div><div class="sp">'+Array.from({length:22},(_,i)=>{const a=i*2.4,v=170+i*83%230;return '<i style="--x:'+Math.round(Math.cos(a)*v)+'px;--y:'+Math.round(Math.sin(a)*v+60)+'px;animation-delay:'+(i*.11).toFixed(2)+'s"></i>'}).join('')+'</div>'+
+ [[744,92],[1400,236],[1330,372],[36,400],[530,700],[1180,196],[24,960]].map((p,i)=>'<svg class="st" viewBox="0 0 24 24" style="left:'+p[0]+'px;top:'+p[1]+'px;--r:'+(i*23%60-30)+'deg;animation-delay:'+(i*.5)+'s">'+star+'</svg>').join('')+
+ LOGO+'<div class="tag">'+e(s.tag)+'</div><div class="dt">'+e(s.dates)+'</div><h1>'+e(s.title)+'</h1><div class="big g">'+e(s.sum)+'</div><div class="for">'+e(s.sumFor)+'</div><div class="pill">'+e(s.min)+'</div>'+
+ '<div class="bx"><div class="cap"><b class="g">'+e(s.top[0])+'</b>'+e(s.top[1])+'</div><div class="rw hd" style="animation-delay:3.4s"><span></span><span>1 место</span><span>2 место</span><span>3 место</span></div>'+s.prizes.map((r,i)=>'<div class="rw" style="animation-delay:'+(3.7+i*.35).toFixed(2)+'s">'+r.map((x,j)=>'<span'+(j?' class="g"':'')+'>'+e(x)+'</span>').join('')+'</div>').join('')+'</div>'+
+ '<div class="ft">'+s.facts.map((f,i)=>'<div style="animation-delay:'+(4.6+i*.35).toFixed(2)+'s"><b'+(f[2]?'':' class="g"')+'>'+e(f[0])+'</b>'+(f[1]?'<span>'+e(f[1])+'</span>':'')+'</div>').join('')+'</div>'}},
 video(s){return{c:'dark',h:'<video class="abs" style="left:0;top:0;width:1920px;height:1080px;object-fit:contain;background:#262628" muted playsinline preload="none" poster="'+e(s.poster)+'" src="'+e(s.src)+'"></video>'}},
 holiday(s){let b='',x=0,q=7;const W=[150,210,120,260,170,140,230,180,130,220,190];W.forEach((w,i)=>{const h=[250,360,200,310,440,240,380,290,420,330,260][i];b+='<g class="hs" style="animation-delay:'+(.1+i*.09).toFixed(2)+'s"><rect x="'+x+'" y="'+(1080-h)+'" width="'+(w+2)+'" height="'+h+'" fill="'+(i%3==1?'#fc403a':i%3?'#1f1f21':'#48484c')+'"/>';
  for(let yy=1080-h+34;yy<1050;yy+=62)for(let xx=x+24;xx<x+w-34;xx+=50){q=(q*37+11)%101;b+='<rect'+(q%3?' class="wn'+(q%4==1?' tw':'')+'" style="animation-delay:'+(1.2+q%29*.09).toFixed(2)+'s,'+(5+q%23*.4).toFixed(1)+'s"':'')+' x="'+xx+'" y="'+yy+'" width="26" height="34" rx="3" fill="'+(q%3?'#f6f0eb':'#323234')+'" opacity="'+(q%3?1:.45)+'"/>'}
